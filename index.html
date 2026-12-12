@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio M Fajar Muhaimin Azis — Mahasiswa Teknik Informatika Universitas Nusa Putra, Software Engineering &amp; Networking di Sukabumi." />
+  <title>M Fajar Muhaimin Azis — Software Engineering &amp; Networking</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- Header & Navigasi -->
+  <header class="site-header" id="header">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda M Fajar Muhaimin Azis">
+        <span class="brand-mark" aria-hidden="true">F.</span>
+        <span class="brand-name">M Fajar Muhaimin Azis</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#pendidikan" class="nav-link">Pendidikan</a>
+        <a href="#keahlian" class="nav-link">Keahlian</a>
+        <a href="#sertifikasi" class="nav-link">Sertifikasi</a>
+        <a href="#portofolio" class="nav-link">Portofolio</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#kontak" class="btn btn-dark btn-sm nav-cta">Hubungi Saya &nearr;</a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Navigasi Mobile">
+      <a href="#pendidikan" class="mobile-link">Pendidikan Formal</a>
+      <a href="#keahlian" class="mobile-link">Keahlian &amp; Solusi</a>
+      <a href="#sertifikasi" class="mobile-link">Lisensi &amp; Sertifikasi</a>
+      <a href="#portofolio" class="mobile-link">Portofolio &amp; Sistem</a>
+      <a href="#kontak" class="mobile-link">Kontak</a>
+    </nav>
+  </div>
+
+  <main id="konten-utama">
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-eyebrow-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-eyebrow">SOFTWARE ENGINEERING &bull; NETWORKING &bull; SUKABUMI</span>
+          </div>
+
+          <h1 class="hero-title">
+            Membangun sistem perangkat lunak &amp; jaringan yang <span class="accent-text">terstruktur, cepat, dan andal.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Halo, saya <strong>M Fajar Muhaimin Azis</strong> — mahasiswa aktif <strong>Teknik Informatika Universitas Nusa Putra</strong> yang memadukan pengembangan aplikasi web, desktop, IoT, dan infrastruktur jaringan MikroTik.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#portofolio" class="btn btn-dark">
+              <span>Lihat Portofolio</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <button type="button" class="btn btn-outline" id="copyEmailHero" data-email="pajarmuhaiminaziz@gmail.com">
+              <span>Salin Email</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>MTCNA</strong>
+              <span>Sertifikasi MikroTik</span>
+            </div>
+            <div class="stat-item">
+              <strong>4+ Sistem</strong>
+              <span>IoT, Web &amp; Desktop</span>
+            </div>
+            <div class="stat-item">
+              <strong>Nusa Putra</strong>
+              <span>Teknik Informatika</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foto Profil Tanpa Background -->
+        <aside class="hero-visual reveal" aria-label="Foto Profil M Fajar Muhaimin Azis">
+          <div class="hero-portrait-frame">
+            <span class="geo-accent geo-left" aria-hidden="true"></span>
+            <span class="geo-accent geo-right" aria-hidden="true"></span>
+            <img
+              src="assets/profile-nobg.png"
+              alt="M Fajar Muhaimin Azis mengenakan almamater Universitas Nusa Putra"
+              class="hero-portrait-img"
+            />
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pendidikan Formal -->
+    <section class="section" id="pendidikan">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">ACADEMIC BACKGROUND</span>
+          <h2 class="section-title">Pendidikan Formal</h2>
+        </div>
+
+        <article class="edu-card reveal">
+          <div class="edu-logo">
+            <img src="assets/logo-nusaputra.png" alt="Logo Universitas Nusa Putra" class="edu-logo-img" loading="lazy" />
+          </div>
+
+          <div class="edu-body">
+            <span class="card-eyebrow">PROGRAM STUDI S1</span>
+            <h3 class="edu-title">Teknik Informatika &bull; Universitas Nusa Putra</h3>
+            <p class="edu-desc">
+              Mahasiswa aktif di Sukabumi dengan fokus pada <strong>Software Engineering</strong>, infrastruktur <strong>Networking (MikroTik)</strong>, serta pengembangan sistem <strong>IoT</strong> dan penulisan artikel ilmiah untuk <strong>Jurnal Restikom</strong>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keahlian & Solusi Teknis -->
+    <section class="section section-muted" id="keahlian">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="section-title">Keahlian &amp; Solusi Teknis</h2>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="capability-card reveal">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <h3>Software &amp; Web Engineering</h3>
+            <p>Mengembangkan aplikasi web dan desktop menggunakan Java, Python (Tkinter &amp; Pandas), serta integrasi basis data relasional MySQL.</p>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+            <h3>Networking &amp; Keamanan</h3>
+            <p>Konfigurasi router MikroTik tersertifikasi MTCNA mencakup routing, manajemen bandwidth, firewall, serta dasar keamanan jaringan.</p>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3>IoT &amp; Otomasi AI</h3>
+            <p>Merancang sistem monitoring sensor real-time dengan ESP32, Arduino, Node-RED, serta eksplorasi arsitektur AI Agent berbasis LangGraph.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lisensi & Sertifikasi Resmi -->
+    <section class="section" id="sertifikasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">VERIFIED CREDENTIALS</span>
+          <h2 class="section-title">Lisensi &amp; Sertifikasi Resmi</h2>
+        </div>
+
+        <div class="credentials-grid" id="credentialsGrid">
+          <!-- Dirender dinamis dari script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Portofolio & Sistem Pilihan -->
+    <section class="section section-border-top" id="portofolio">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-eyebrow">SELECTED SYSTEMS</span>
+            <h2 class="section-title">Portofolio &amp; Sistem Pilihan</h2>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="filter-btn active" data-filter="semua">Semua</button>
+            <button type="button" class="filter-btn" data-filter="iot">IoT &amp; Hardware</button>
+            <button type="button" class="filter-btn" data-filter="web">Web App</button>
+            <button type="button" class="filter-btn" data-filter="desktop">Desktop App</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Dirender dinamis dari script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="section section-muted" id="kontak">
+      <div class="container contact-wrap">
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">GET IN TOUCH</span>
+          <h2 class="section-title">Mari Terhubung &amp; Berkolaborasi</h2>
+          <p class="contact-lead">
+            Terbuka untuk diskusi proyek perangkat lunak, infrastruktur jaringan, riset IoT, maupun peluang kerja.
+          </p>
+
+          <div class="contact-direct">
+            <div class="email-box">
+              <span class="email-label">EMAIL LANGSUNG</span>
+              <div class="email-row">
+                <a href="mailto:pajarmuhaiminaziz@gmail.com" class="email-link">pajarmuhaiminaziz@gmail.com</a>
+                <button type="button" class="copy-chip" id="copyEmailContact" data-email="pajarmuhaiminaziz@gmail.com">Salin</button>
+              </div>
+            </div>
+
+            <div class="email-box">
+              <span class="email-label">WHATSAPP</span>
+              <div class="email-row">
+                <a href="https://wa.me/6285860751896" target="_blank" rel="noopener noreferrer" class="email-link">0858-6075-1896</a>
+                <button type="button" class="copy-chip" id="copyWaContact" data-copy="085860751896">Salin</button>
+              </div>
+            </div>
+
+            <div class="social-links" aria-label="Tautan Profil">
+              <a href="https://github.com/Jarcom22" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub &nearr;</a>
+              <a href="https://www.linkedin.com/in/mfajarmuhaiminazis/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn &nearr;</a>
+              <a href="https://www.instagram.com/mhmdfajarrr2_/" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram &nearr;</a>
+              <a href="https://wa.me/6285860751896" target="_blank" rel="noopener noreferrer" class="social-pill">WhatsApp &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Nama Anda" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Alamat Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@domain.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="topik">Topik</label>
+            <select id="topik" name="topik">
+              <option value="Software & Web Development">Pengembangan Web / Aplikasi</option>
+              <option value="Networking & MikroTik">Infrastruktur Jaringan / MikroTik</option>
+              <option value="IoT & Riset">Sistem IoT &amp; Kolaborasi Riset</option>
+              <option value="Lainnya">Diskusi Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="4" placeholder="Tuliskan pesan singkat Anda..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-full">
+            <span>Kirim Pesan</span>
+            <span aria-hidden="true">&nearr;</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear"></span> M Fajar Muhaimin Azis &bull; Sukabumi, Indonesia.</p>
+      <a href="#beranda" class="back-top">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Proyek / Sertifikasi -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Tutup detail">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

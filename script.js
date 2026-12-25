@@ -10,27 +10,14 @@ const SERTIFIKASI = [
     judul: 'MikroTik Certified Network Associate (MTCNA)',
     tanggal: 'Okt 2026',
     kodeId: 'ID: 2610NA0568',
-    ringkasan: 'Sertifikasi resmi penguasaan dasar jaringan: routing, manajemen bandwidth, firewall, dan konfigurasi router MikroTik (berlaku tiga tahun).',
+    pdfUrl: 'assets/sertifikat/mtcna.pdf',
+    previewImg: 'assets/sertifikat/mtcna.png',
+    ringkasan: 'Sertifikasi resmi penguasaan dasar jaringan: routing, manajemen bandwidth, firewall, dan konfigurasi router MikroTik (berlaku tiga tahun sejak 17 Okt 2026).',
     detail: [
       'Konfigurasi dasar router MikroTik & manajemen akses',
       'Implementasi static routing, DHCP, dan bridging',
       'Pengaturan firewall filter, NAT, dan manajemen bandwidth (Queues)'
-    ],
-    previewSvg: `
-      <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="360" height="230" fill="#FFFFFF"/>
-        <rect x="14" y="14" width="332" height="202" rx="8" stroke="#181A1B" stroke-width="2" fill="#FAFAF8"/>
-        <path d="M260 14H346V130L303 102L260 130V14Z" fill="#2D6E64"/>
-        <circle cx="303" cy="64" r="22" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2"/>
-        <text x="303" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">MTCNA</text>
-        <text x="32" y="48" fill="#2D6E64" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MIKROTIKLS SIA • OFFICIAL</text>
-        <text x="32" y="84" fill="#181A1B" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">M Fajar Muhaimin Azis</text>
-        <text x="32" y="108" fill="#5C6266" font-family="Plus Jakarta Sans, sans-serif" font-size="11">MikroTik Certified Network Associate</text>
-        <rect x="32" y="132" width="160" height="1" fill="#E6E6E0"/>
-        <text x="32" y="156" fill="#5C6266" font-family="JetBrains Mono, monospace" font-size="9.5">ID: 2610NA0568</text>
-        <text x="32" y="174" fill="#5C6266" font-family="JetBrains Mono, monospace" font-size="9.5">Okt 2026 • Valid 3 Years</text>
-      </svg>
-    `
+    ]
   },
   {
     id: 'langgraph-mongodb',
@@ -39,26 +26,14 @@ const SERTIFIKASI = [
     judul: 'Workshop: Mastering AI Agent Development with LangGraph & MongoDB',
     tanggal: 'Jul 2026',
     kodeId: 'No: 09.072/workshop/ti/2026',
+    pdfUrl: 'assets/sertifikat/workshop-ai-agent.pdf',
+    previewImg: 'assets/sertifikat/workshop-ai-agent.png',
     ringkasan: 'Pelatihan intensif arsitektur AI agent, orkestrasi LangGraph, vector search dengan Voyage AI, serta memory persistence di MongoDB Atlas.',
     detail: [
       'Arsitektur agent: reasoning, planning, dan pemanggilan tools',
-      'Orkestrasi alur kerja agent menggunakan LangGraph',
+      'Orkestrasi alur kerja agent menggunakan LangGraph (Nodes, Edges, State)',
       'Vector search dengan Voyage AI & memory persistence pada MongoDB Atlas'
-    ],
-    previewSvg: `
-      <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="360" height="230" fill="#182026"/>
-        <rect x="14" y="14" width="332" height="202" rx="8" fill="#FFFFFF"/>
-        <path d="M268 14H324V116L296 96L268 116V14Z" fill="#182026"/>
-        <circle cx="296" cy="58" r="15" stroke="#4AA395" stroke-width="2"/>
-        <text x="296" y="62" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">AI</text>
-        <text x="32" y="44" fill="#182026" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">UNIVERSITAS NUSA PUTRA</text>
-        <text x="32" y="78" fill="#2D6E64" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">M Fajar Muhaimin Azis</text>
-        <text x="32" y="102" fill="#5C6266" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Mastering AI Agent with LangGraph</text>
-        <text x="32" y="118" fill="#5C6266" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">&amp; MongoDB Atlas</text>
-        <text x="32" y="170" fill="#757B80" font-family="JetBrains Mono, monospace" font-size="9">No. 09.072/workshop/ti/2026</text>
-      </svg>
-    `
+    ]
   },
   {
     id: 'sentimeter-2026',
@@ -66,25 +41,63 @@ const SERTIFIKASI = [
     kategori: 'Cybersecurity',
     judul: 'Seminar Nasional SENTIMETER 2026',
     tanggal: 'Jan 2026',
-    kodeId: 'Sukabumi',
+    kodeId: '15 Jan 2026',
+    pdfUrl: 'assets/sertifikat/sentimeter-2026.pdf',
+    previewImg: 'assets/sertifikat/sentimeter-2026.png',
     ringkasan: 'Seminar Teknologi Informasi, Mekatronika dan Ilmu Komputer bertema "Ethical Hacking and Offensive AI dalam Tantangan Keamanan di Dunia Tanpa Batas".',
     detail: [
       'Wawasan etika peretasan (Ethical Hacking) pada era sistem modern',
       'Tantangan Offensive AI dalam keamanan siber lintas batas',
       'Diselenggarakan di Universitas Nusa Putra, Sukabumi'
-    ],
-    previewSvg: `
-      <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="360" height="230" fill="#182026"/>
-        <rect x="14" y="14" width="332" height="202" rx="8" fill="#FFFFFF"/>
-        <rect x="32" y="34" width="96" height="22" rx="4" fill="#EFEFEA"/>
-        <text x="80" y="48" text-anchor="middle" fill="#2D6E64" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SENTIMETER 2026</text>
-        <text x="32" y="84" fill="#181A1B" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">M Fajar Muhaimin Azis</text>
-        <text x="32" y="108" fill="#5C6266" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Ethical Hacking &amp; Offensive AI</text>
-        <text x="32" y="124" fill="#5C6266" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">dalam Tantangan Keamanan Siber</text>
-        <text x="32" y="170" fill="#757B80" font-family="JetBrains Mono, monospace" font-size="9">Jan 2026 • Universitas Nusa Putra</text>
-      </svg>
-    `
+    ]
+  },
+  {
+    id: 'idcloudhost-digitalk',
+    penerbit: 'IDCLOUDHOST',
+    kategori: 'Software & AI',
+    judul: 'National Youth DigiTalk 2026: Vibe Coding',
+    tanggal: 'Des 2026',
+    kodeId: '12 Des 2026',
+    pdfUrl: 'assets/sertifikat/idcloudhost-digitalk-2026.pdf',
+    previewImg: 'assets/sertifikat/idcloudhost-digitalk-2026.png',
+    ringkasan: 'Sertifikat partisipasi IDCloudHost National Youth DigiTalk 2026 bertema "Vibe Coding: Ketika Bahasa Manusia Menjadi Bahasa Pemrograman".',
+    detail: [
+      'Pemanfaatan AI untuk mempercepat alur pengembangan perangkat lunak',
+      'Pendekatan prompt-driven development dengan bahasa natural',
+      'Diterbitkan oleh IDCloudHost pada 15 Desember 2026'
+    ]
+  },
+  {
+    id: 'epdc-public-speaking',
+    penerbit: 'THE ENERGETIC EPDC',
+    kategori: 'Communication',
+    judul: 'Certificate of Achievement: Public Speaking Program (Novice Level)',
+    tanggal: 'Nov 2026',
+    kodeId: 'No: 22-11-26.115.12',
+    pdfUrl: 'assets/sertifikat/epdc-public-speaking-2026.pdf',
+    previewImg: 'assets/sertifikat/epdc-public-speaking-2026.png',
+    ringkasan: 'Menyelesaikan pelatihan Public Speaking 1 Day Batch 115 di Sukabumi dengan total nilai ujian 210 (Predikat B).',
+    detail: [
+      'Pre Test & Post Test tertulis serta ujian praktik retorika',
+      'Jumlah nilai 210 dengan predikat B (Batch 115)',
+      'Sertifikat resmi EPDC Sukabumi tertanggal 22 November 2026'
+    ]
+  },
+  {
+    id: 'tpa-bappenas',
+    penerbit: 'KOPERASI PEGAWAI BAPPENAS',
+    kategori: 'Academic Score',
+    judul: 'Laporan Skor Tes Potensi Akademik (TPA)',
+    tanggal: 'Nov 2026',
+    kodeId: 'ID: 261116130 • Skor 380,10',
+    pdfUrl: 'assets/sertifikat/tpa-bappenas-2026.pdf',
+    previewImg: 'assets/sertifikat/tpa-bappenas-2026.png',
+    ringkasan: 'Hasil resmi Tes Potensi Akademik (TPA) yang diselenggarakan di GTTC Sukabumi pada 15 November 2026 (berlaku 2 tahun).',
+    detail: [
+      'Skor Sub-Tes 1: 38,68 • Sub-Tes 2: 40,81 • Sub-Tes 3: 34,54',
+      'Skor Total: 380,10 (No Peserta: 261116130)',
+      'Penyelenggara: UUO PT Koperasi Pegawai BAPPENAS & Bina Cipta Seleksindo'
+    ]
   }
 ];
 
@@ -297,7 +310,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (credentialsGrid) {
     credentialsGrid.innerHTML = SERTIFIKASI.map((cert) => `
       <article class="credential-card">
-        <div class="credential-preview">${cert.previewSvg}</div>
+        <a href="${cert.pdfUrl}" target="_blank" rel="noopener noreferrer" class="credential-preview" title="Buka PDF ${cert.judul}">
+          <img src="${cert.previewImg}" alt="Pratinjau ${cert.judul}" class="credential-preview-img" loading="lazy" />
+        </a>
         <div class="credential-meta-row">
           <span class="card-eyebrow">${cert.penerbit}</span>
           <span class="tag-pill-sm">${cert.kategori}</span>
@@ -310,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="credential-actions">
             <button type="button" class="btn btn-soft btn-sm" data-cert-id="${cert.id}">&#128065; Lihat Penuh</button>
-            <button type="button" class="btn btn-dark btn-sm" data-cert-id="${cert.id}">Detail &nearr;</button>
+            <a href="${cert.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Buka PDF &nearr;</a>
           </div>
         </div>
       </article>
@@ -403,11 +418,16 @@ document.addEventListener('DOMContentLoaded', () => {
     openModalWithHtml(`
       <span class="card-eyebrow">${c.penerbit} &bull; ${c.tanggal}</span>
       <h2 class="modal-title" id="modalTitle">${c.judul}</h2>
-      <div class="modal-cert-frame">${c.previewSvg}</div>
+      <div class="modal-cert-frame">
+        <img src="${c.previewImg}" alt="${c.judul}" />
+      </div>
       <p>${c.ringkasan}</p>
-      <h3 class="modal-section-label">Cakupan Materi</h3>
+      <h3 class="modal-section-label">Ringkasan</h3>
       <ul class="modal-list">${c.detail.map((d) => `<li>${d}</li>`).join('')}</ul>
       <p class="modal-section-label">${c.kodeId}</p>
+      <div class="modal-actions">
+        <a href="${c.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Buka File PDF &nearr;</a>
+      </div>
     `, triggerEl);
   }
 

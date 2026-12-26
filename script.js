@@ -186,6 +186,7 @@ const PROYEK = [
         <rect x="194" y="128" width="116" height="24" rx="6" fill="#F5F5F2"/>
       </svg>
     `,
+    linkDemo: 'https://sistem-perpustakaan-one.vercel.app/',
     linkRepo: 'https://github.com/Jarcom22'
   },
   {
@@ -225,9 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('themeToggle');
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const credentialsGrid = document.getElementById('credentialsGrid');
-  const projectsGrid = document.getElementById('projectsGrid');
-  const filterBtns = document.querySelectorAll('.filter-btn');
   const detailModal = document.getElementById('detailModal');
   const modalBody = document.getElementById('modalBody');
   const closeModalBtn = document.getElementById('closeModal');
@@ -306,81 +304,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Render Sertifikasi */
-  if (credentialsGrid) {
-    credentialsGrid.innerHTML = SERTIFIKASI.map((cert) => `
-      <article class="credential-card">
-        <a href="${cert.pdfUrl}" target="_blank" rel="noopener noreferrer" class="credential-preview" title="Buka PDF ${cert.judul}">
-          <img src="${cert.previewImg}" alt="Pratinjau ${cert.judul}" class="credential-preview-img" loading="lazy" />
-        </a>
-        <div class="credential-meta-row">
-          <span class="card-eyebrow">${cert.penerbit}</span>
-          <span class="tag-pill-sm">${cert.kategori}</span>
-        </div>
-        <h3 class="credential-title">${cert.judul}</h3>
-        <div class="credential-footer">
-          <div class="credential-id-row">
-            <span>${cert.tanggal}</span>
-            <span class="id-badge">${cert.kodeId}</span>
-          </div>
-          <div class="credential-actions">
-            <button type="button" class="btn btn-soft btn-sm" data-cert-id="${cert.id}">&#128065; Lihat Penuh</button>
-            <a href="${cert.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Buka PDF &nearr;</a>
-          </div>
-        </div>
-      </article>
-    `).join('');
-
-    credentialsGrid.querySelectorAll('[data-cert-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-cert-id');
-        if (id) openCertModal(id, btn);
-      });
-    });
-  }
-
-  /* Render & Filter Proyek */
-  function renderProjects(filter = 'semua') {
-    if (!projectsGrid) return;
-    const filtered = filter === 'semua'
-      ? PROYEK
-      : PROYEK.filter((item) => item.kategori === filter);
-
-    projectsGrid.innerHTML = filtered.map((proyek) => `
-      <article class="project-card">
-        <div class="project-thumb" style="background-color: ${proyek.warnaLatar};" data-project-id="${proyek.id}">
-          ${proyek.ilustrasi}
-        </div>
-        <div class="project-head-row">
-          <h3 class="project-title">${proyek.judul}</h3>
-          <button type="button" class="circle-arrow-btn" aria-label="Lihat detail ${proyek.judul}" data-project-id="${proyek.id}">&nearr;</button>
-        </div>
-        <p class="project-subtitle">${proyek.subjudul}</p>
-        <p class="project-summary">${proyek.ringkasan}</p>
-        <div class="project-tags">
-          ${proyek.teknologi.map((tech) => `<span>${tech}</span>`).join('')}
-        </div>
-      </article>
-    `).join('');
-
-    projectsGrid.querySelectorAll('[data-project-id]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const id = el.getAttribute('data-project-id');
-        if (id) openProjectModal(id, el);
-      });
-    });
-  }
-
-  filterBtns.forEach((btn) => {
+  /* Hubungkan Tombol Lihat Penuh Sertifikasi & Studi Kasus Proyek */
+  document.querySelectorAll('[data-cert-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter') || 'semua';
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProjects(filter);
+      const id = btn.getAttribute('data-cert-id');
+      if (id) openCertModal(id, btn);
     });
   });
 
-  renderProjects('semua');
+  document.querySelectorAll('[data-project-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-project-id');
+      if (id) openProjectModal(id, btn);
+    });
+  });
+
+  /* Inisialisasi Sticky Scroll Showcase */
+  document.querySelectorAll('[data-tally-steps]').forEach((section) => {
+    window.TallySteps?.mount(section);
+  });
 
   /* Modal */
   function openModalWithHtml(html, triggerEl) {
@@ -407,7 +349,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <h3 class="modal-section-label">Sorotan</h3>
       <ul class="modal-list">${p.fiturUtama.map((f) => `<li>${f}</li>`).join('')}</ul>
       <div class="modal-actions">
-        <a href="${p.linkRepo}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Lihat GitHub &nearr;</a>
+        ${p.linkDemo ? `<a href="${p.linkDemo}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Buka Website &nearr;</a>` : ''}
+        <a href="${p.linkRepo}" target="_blank" rel="noopener noreferrer" class="btn ${p.linkDemo ? 'btn-soft' : 'btn-dark'} btn-sm">Lihat GitHub &nearr;</a>
       </div>
     `, triggerEl);
   }
@@ -507,3 +450,406 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sections.forEach((sec) => navObserver.observe(sec));
 });
+
+
+/* ==========================================================================
+   TallySteps — Sticky Scroll + Shared Element Morph Controller
+   ========================================================================== */
+(() => {
+  const MORPH_MS = 640;
+  const MORPH_EASE = 'cubic-bezier(.2, .8, .2, 1)';
+
+  function measureInSpace(el, ancestor) {
+    let x = 0;
+    let y = 0;
+    let node = el;
+    while (node && node !== ancestor) {
+      x += node.offsetLeft;
+      y += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return {
+      x,
+      y,
+      w: el.offsetWidth || 1,
+      h: el.offsetHeight || 1
+    };
+  }
+
+  async function runScanFields(sceneEl, { wait, still }, cardSelector) {
+    const card = sceneEl.querySelector(cardSelector);
+    const fields = [...sceneEl.querySelectorAll('.tl__field')];
+    card?.classList.remove('is-scanning');
+    fields.forEach((f) => f.classList.remove('is-filled'));
+
+    if (still) {
+      fields.forEach((f) => f.classList.add('is-filled'));
+      return;
+    }
+
+    await wait(160);
+    card?.classList.add('is-scanning');
+    for (let i = 0; i < fields.length; i += 1) {
+      await wait(290);
+      fields[i].classList.add('is-filled');
+    }
+  }
+
+  async function runSortChecks(sceneEl, { wait, still }, { beforeText, afterText }) {
+    const pill = sceneEl.querySelector('[data-cat-pill]');
+    const checks = [...sceneEl.querySelectorAll('.tl__check-item')];
+    if (pill) {
+      pill.textContent = beforeText;
+      pill.classList.remove('is-sorted');
+    }
+    checks.forEach((c) => c.classList.remove('is-checked'));
+
+    if (still) {
+      if (pill) {
+        pill.textContent = afterText;
+        pill.classList.add('is-sorted');
+      }
+      checks.forEach((c) => c.classList.add('is-checked'));
+      return;
+    }
+
+    await wait(380);
+    if (pill) {
+      pill.textContent = afterText;
+      pill.classList.add('is-sorted');
+    }
+    for (let i = 0; i < checks.length; i += 1) {
+      await wait(280);
+      checks[i].classList.add('is-checked');
+    }
+  }
+
+  async function runCursorApprove(sceneEl, { wait, still }, { beforeBtn, afterBtn, beforePill, afterPill }) {
+    const stage = sceneEl.querySelector('.tl__approve-stage');
+    const cursor = sceneEl.querySelector('[data-cursor]');
+    const btn = sceneEl.querySelector('[data-approve-btn]');
+    const pill = sceneEl.querySelector('[data-status-pill]');
+    const added = sceneEl.querySelector('[data-tl-added]');
+
+    if (btn) {
+      btn.textContent = beforeBtn;
+      btn.classList.remove('is-pressed', 'is-done');
+    }
+    if (pill) {
+      pill.textContent = beforePill;
+      pill.classList.remove('is-approved');
+    }
+    added?.classList.remove('is-visible');
+    if (cursor) {
+      cursor.style.opacity = '0';
+      cursor.style.transform = 'translate(22px, 14px)';
+    }
+
+    if (still) {
+      if (btn) {
+        btn.textContent = afterBtn;
+        btn.classList.add('is-done');
+      }
+      if (pill) {
+        pill.textContent = afterPill;
+        pill.classList.add('is-approved');
+      }
+      added?.classList.add('is-visible');
+      return;
+    }
+
+    await wait(340);
+    if (cursor && btn && stage) {
+      const btnBox = measureInSpace(btn, stage);
+      const tx = Math.round(btnBox.x + btnBox.w * 0.56);
+      const ty = Math.round(btnBox.y + btnBox.h * 0.6);
+      cursor.style.opacity = '1';
+      cursor.style.transform = `translate(${tx}px, ${ty}px)`;
+    }
+
+    await wait(640);
+    btn?.classList.add('is-pressed');
+    await wait(210);
+    btn?.classList.remove('is-pressed');
+    if (btn) {
+      btn.textContent = afterBtn;
+      btn.classList.add('is-done');
+    }
+    if (pill) {
+      pill.textContent = afterPill;
+      pill.classList.add('is-approved');
+    }
+    added?.classList.add('is-visible');
+    await wait(450);
+    if (cursor) cursor.style.opacity = '0';
+  }
+
+  async function runProgressBars(sceneEl, { wait, still }) {
+    const tracker = sceneEl.querySelector('[data-tracker]');
+    const lastStop = sceneEl.querySelector('[data-last-stop]');
+    const bars = sceneEl.querySelector('.tl__bars-card');
+    const syncRow = sceneEl.querySelector('[data-sync-row]');
+
+    tracker?.classList.remove('is-complete');
+    lastStop?.classList.remove('is-lit');
+    bars?.classList.remove('is-grown');
+    syncRow?.classList.remove('is-synced');
+
+    if (still) {
+      tracker?.classList.add('is-complete');
+      lastStop?.classList.add('is-lit');
+      bars?.classList.add('is-grown');
+      syncRow?.classList.add('is-synced');
+      return;
+    }
+
+    await wait(220);
+    bars?.classList.add('is-grown');
+    await wait(440);
+    tracker?.classList.add('is-complete');
+    lastStop?.classList.add('is-lit');
+    await wait(320);
+    syncRow?.classList.add('is-synced');
+  }
+
+  const scenes = {
+    esp32: (sceneEl, ctx) => runScanFields(sceneEl, ctx, '.tl__receipt-card'),
+    iot: (sceneEl, ctx) => runSortChecks(sceneEl, ctx, { beforeText: 'Raw Serial', afterText: 'Node-RED + LCD' }),
+    perpustakaan: (sceneEl, ctx) => runCursorApprove(sceneEl, ctx, {
+      beforeBtn: 'Setujui Pinjam',
+      afterBtn: 'Disetujui',
+      beforePill: 'Menunggu',
+      afterPill: 'Dipinjam'
+    }),
+    autobooking: (sceneEl, ctx) => runProgressBars(sceneEl, ctx),
+
+    mtcna: (sceneEl, ctx) => runScanFields(sceneEl, ctx, '.tl__cert-img-card'),
+    'langgraph-mongodb': (sceneEl, ctx) => runSortChecks(sceneEl, ctx, { beforeText: 'Workshop TI', afterText: 'LangGraph & MongoDB' }),
+    'sentimeter-2026': (sceneEl, ctx) => runCursorApprove(sceneEl, ctx, {
+      beforeBtn: 'Verifikasi',
+      afterBtn: 'Terverifikasi',
+      beforePill: 'Peserta',
+      afterPill: 'Terverifikasi'
+    }),
+    'idcloudhost-digitalk': (sceneEl, ctx) => runProgressBars(sceneEl, ctx),
+    'epdc-public-speaking': (sceneEl, ctx) => runProgressBars(sceneEl, ctx),
+    'tpa-bappenas': (sceneEl, ctx) => runProgressBars(sceneEl, ctx)
+  };
+
+  function mount(root) {
+    if (!root) return () => {};
+    const steps = [...root.querySelectorAll('.tl__step[data-step]')];
+    const sceneEls = [...root.querySelectorAll('.tl__scene[data-scene]')];
+    const track = root.querySelector('.tl__track');
+    const frame = root.querySelector('.tl__frame');
+    const screen = root.querySelector('.tl__screen');
+    const media = root.querySelector('.tl__media');
+
+    const sceneMap = new Map(sceneEls.map((el) => [el.dataset.scene, el]));
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let activeName = steps[0]?.dataset.step || sceneEls[0]?.dataset.scene || null;
+    let firstSceneStarted = false;
+    let sceneToken = 0;
+    let leaveTimer = null;
+    let activeAnimations = [];
+    let rafPending = false;
+    let destroyed = false;
+
+    function cancelMorph() {
+      activeAnimations.forEach((anim) => {
+        try { anim.cancel(); } catch { /* noop */ }
+      });
+      activeAnimations = [];
+      clearTimeout(leaveTimer);
+    }
+
+    function runScene(name, still) {
+      const sceneEl = sceneMap.get(name);
+      const runner = scenes[name];
+      if (!sceneEl || !runner) return;
+
+      sceneToken += 1;
+      const myToken = sceneToken;
+      const wait = (ms) => new Promise((resolve, reject) => {
+        const id = setTimeout(() => {
+          if (destroyed || myToken !== sceneToken) {
+            reject(new Error('cancelled'));
+            return;
+          }
+          resolve();
+        }, ms);
+        void id;
+      });
+
+      Promise.resolve(runner(sceneEl, { wait, still })).catch(() => {
+        /* wait rejects quietly when user moves on */
+      });
+    }
+
+    function switchScene(nextName) {
+      if (!nextName || nextName === activeName) return;
+      const oldScene = sceneMap.get(activeName);
+      const newScene = sceneMap.get(nextName);
+      if (!newScene) return;
+
+      const reduced = reducedMotionQuery.matches;
+      cancelMorph();
+
+      sceneEls.forEach((el) => {
+        if (el !== oldScene && el !== newScene) {
+          el.classList.remove('is-active', 'is-leaving');
+        }
+      });
+
+      if (reduced || !oldScene || !screen) {
+        oldScene?.classList.remove('is-active', 'is-leaving');
+        newScene.classList.remove('is-leaving');
+        newScene.classList.add('is-active');
+        activeName = nextName;
+        firstSceneStarted = true;
+        runScene(nextName, true);
+        return;
+      }
+
+      const oldShared = oldScene.querySelector('[data-shared]');
+      const newShared = newScene.querySelector('[data-shared]');
+
+      oldScene.classList.remove('is-active');
+      oldScene.classList.add('is-leaving');
+      newScene.classList.remove('is-leaving');
+      newScene.classList.add('is-active');
+
+      if (oldShared && newShared) {
+        const from = measureInSpace(oldShared, screen);
+        const to = measureInSpace(newShared, screen);
+
+        const dx = from.x - to.x;
+        const dy = from.y - to.y;
+        const sx = from.w / to.w;
+        const sy = from.h / to.h;
+
+        newShared.style.transformOrigin = '0 0';
+        oldShared.style.transformOrigin = '0 0';
+
+        const inAnim = newShared.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 0.45 },
+            { transform: `translate(${dx * 0.4}px, ${dy * 0.4}px) scale(${1 + (sx - 1) * 0.4}, ${1 + (sy - 1) * 0.4})`, opacity: 1, offset: 0.45 },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: MORPH_MS, easing: MORPH_EASE, fill: 'none' }
+        );
+
+        const outAnim = oldShared.animate(
+          [
+            { transform: 'none', opacity: 1 },
+            { transform: `translate(${-dx}px, ${-dy}px) scale(${to.w / from.w}, ${to.h / from.h})`, opacity: 0 }
+          ],
+          { duration: MORPH_MS, easing: MORPH_EASE, fill: 'none' }
+        );
+
+        activeAnimations.push(inAnim, outAnim);
+      }
+
+      leaveTimer = setTimeout(() => {
+        oldScene.classList.remove('is-leaving');
+      }, 700);
+
+      activeName = nextName;
+      firstSceneStarted = true;
+      runScene(nextName, false);
+    }
+
+    function updateScale() {
+      if (!frame) return;
+      const maxH = root.clientWidth <= 860 ? (window.innerHeight * 0.44) / 520 : 1;
+      const scale = Math.max(0.48, Math.min(1, frame.clientWidth / 520, maxH));
+      root.style.setProperty('--s', scale.toFixed(4));
+    }
+
+    const resizeObs = new ResizeObserver(updateScale);
+    if (frame) resizeObs.observe(frame);
+    updateScale();
+
+    function getReadingLine() {
+      const isStacked = root.clientWidth <= 860;
+      if (!isStacked || !media) return window.innerHeight * 0.5;
+      const stickyBottom = media.getBoundingClientRect().bottom;
+      return stickyBottom + (window.innerHeight - stickyBottom) * 0.4;
+    }
+
+    function updateScroll() {
+      rafPending = false;
+      if (destroyed || steps.length === 0) return;
+
+      const line = getReadingLine();
+      let activeIndex = 0;
+
+      steps.forEach((step, idx) => {
+        const top = step.getBoundingClientRect().top;
+        if (top <= line) activeIndex = idx;
+      });
+
+      steps.forEach((step, idx) => {
+        step.classList.toggle('is-active', idx === activeIndex);
+        step.classList.toggle('is-past', idx < activeIndex);
+      });
+
+      if (track) {
+        const rect = track.getBoundingClientRect();
+        const mid = window.innerHeight * 0.5;
+        const raw = (mid - rect.top) / Math.max(1, rect.height);
+        const clamped = Math.max(0, Math.min(1, raw));
+        root.style.setProperty('--p', clamped.toFixed(4));
+      }
+
+      const targetName = steps[activeIndex]?.dataset.step;
+      if (targetName && targetName !== activeName) {
+        switchScene(targetName);
+      }
+    }
+
+    function onScroll() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(updateScroll);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    const visObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !firstSceneStarted && activeName) {
+            firstSceneStarted = true;
+            runScene(activeName, reducedMotionQuery.matches);
+            visObs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    visObs.observe(root);
+
+    if (reducedMotionQuery.matches && activeName) {
+      firstSceneStarted = true;
+      runScene(activeName, true);
+    }
+
+    updateScroll();
+
+    return () => {
+      destroyed = true;
+      cancelMorph();
+      sceneToken += 1;
+      resizeObs.disconnect();
+      visObs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }
+
+  window.TallySteps = { mount, scenes };
+})();

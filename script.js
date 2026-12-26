@@ -612,15 +612,30 @@ document.addEventListener('DOMContentLoaded', () => {
     syncRow?.classList.add('is-synced');
   }
 
+  async function runLibraryShowcase(sceneEl, { wait, still }) {
+    const pills = [...sceneEl.querySelectorAll('[data-lib-pill]')];
+    const cards = [...sceneEl.querySelectorAll('[data-lib-card]')];
+
+    function setActive(idx) {
+      pills.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    }
+
+    setActive(0);
+    if (still) return;
+
+    await wait(950);
+    setActive(1);
+    await wait(1100);
+    setActive(2);
+    await wait(1100);
+    setActive(0);
+  }
+
   const scenes = {
     esp32: (sceneEl, ctx) => runScanFields(sceneEl, ctx, '.tl__receipt-card'),
     iot: (sceneEl, ctx) => runSortChecks(sceneEl, ctx, { beforeText: 'Raw Serial', afterText: 'Node-RED + LCD' }),
-    perpustakaan: (sceneEl, ctx) => runCursorApprove(sceneEl, ctx, {
-      beforeBtn: 'Setujui Pinjam',
-      afterBtn: 'Disetujui',
-      beforePill: 'Menunggu',
-      afterPill: 'Dipinjam'
-    }),
+    perpustakaan: (sceneEl, ctx) => runLibraryShowcase(sceneEl, ctx),
     autobooking: (sceneEl, ctx) => runProgressBars(sceneEl, ctx),
 
     mtcna: (sceneEl, ctx) => runScanFields(sceneEl, ctx, '.tl__cert-img-card'),
@@ -763,8 +778,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateScale() {
       if (!frame) return;
-      const maxH = root.clientWidth <= 860 ? (window.innerHeight * 0.44) / 520 : 1;
-      const scale = Math.max(0.48, Math.min(1, frame.clientWidth / 520, maxH));
+      const maxH = root.clientWidth <= 860 ? (window.innerHeight * 0.36) / 520 : 1;
+      const scale = Math.max(0.42, Math.min(1, frame.clientWidth / 520, maxH));
       root.style.setProperty('--s', scale.toFixed(4));
     }
 
@@ -776,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isStacked = root.clientWidth <= 860;
       if (!isStacked || !media) return window.innerHeight * 0.5;
       const stickyBottom = media.getBoundingClientRect().bottom;
-      return stickyBottom + (window.innerHeight - stickyBottom) * 0.4;
+      return stickyBottom + (window.innerHeight - stickyBottom) * 0.32;
     }
 
     function updateScroll() {
